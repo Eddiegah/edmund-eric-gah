@@ -3,50 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Edmund Eric Gah: things built at every scale</title>
-<meta name="description" content="The portfolio of Edmund Eric Gah, AI and machine learning engineer from Ghana. One zoom from an atom to a galaxy, with a project at every stop.">
-<meta name="theme-color" content="#1a0b3f">
-<meta property="og:title" content="Edmund Eric Gah: things built at every scale">
-<meta property="og:description" content="One zoom from an atom to a galaxy, with a real project at every stop.">
+<title>Edmund Eric Gah</title>
+<meta name="description" content="Edmund Eric Gah is an AI and machine learning engineer from Ghana who builds things from scratch, from the inside of a protein to the whole planet.">
+<meta name="theme-color" content="#ffb81c">
+<meta property="og:title" content="Edmund Eric Gah">
+<meta property="og:description" content="AI and machine learning engineer from Ghana. I build things from scratch, from the inside of a protein to the whole planet.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://orders-of-magnitude.vercel.app/">
-<link rel="canonical" href="https://orders-of-magnitude.vercel.app/">
-<meta property="og:image" content="https://orders-of-magnitude.vercel.app/og.jpg">
+<meta property="og:url" content="https://edmund-eric-gah.vercel.app/">
+<link rel="canonical" href="https://edmund-eric-gah.vercel.app/">
+<meta property="og:image" content="https://edmund-eric-gah.vercel.app/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a0b3f'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23ff8ad1' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='none' stroke='%23f3ecff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='1.8' fill='%23f3ecff'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="/edmund.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffb81c'/%3E%3Cpath d='M10 8h12v4h-7.5v2.4H21v3.8h-6.5V20H22v4H10z' fill='%231c1204'/%3E%3C/svg%3E">
 </head>
 <body>
-<canvas id="stage" aria-hidden="true"></canvas>
-<div id="title-card" aria-hidden="true"><span>Edmund</span><span>Eric Gah</span></div>
-
-<header>
-  <a class="me" href="#atom">Edmund Eric Gah</a>
-  <nav aria-label="Site">
-    <button id="sound" type="button" aria-pressed="false">Sound off</button>
-    <button id="open-index" type="button">All work</button>
-    <a href="#galaxy">Contact</a>
-  </nav>
-</header>
-
-<div id="scale" aria-hidden="true"><p class="big">10<sup id="num">−10.0</sup><span>m</span></p><p id="label"></p></div>
-<nav id="ruler" aria-label="Jump to a scale"></nav>
-<p id="live" class="sr" aria-live="polite"></p>
-
-<main id="stops"></main>
-
-<dialog id="index" aria-labelledby="index-title">
-  <div class="bar"><h2 id="index-title">Everything, as a list</h2><button id="close-index" type="button">Close</button></div>
-  <section>
-    <div class="find"><h3>Work (<span id="work-count"></span>)</h3><label>Filter <input id="filter" type="search" autocomplete="off" placeholder="heart, compiler, Ghana"></label></div>
-    <ul id="work-list" class="table"></ul>
-    <p id="none" hidden>Nothing matches that. Try a shorter word.</p>
+<a class="skip" href="#work">Skip to the work</a>
+<header id="top"><a class="me" href="#home">Edmund Eric Gah</a><nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#research">Research</a><a href="#contact">Contact</a></nav></header>
+<main>
+  <div id="stack">
+    <section id="home" class="panel hero" aria-label="Edmund Eric Gah">
+      <div class="inner">
+        <h1><span>Edmund</span> <span>Eric Gah</span></h1>
+        <canvas aria-hidden="true"></canvas>
+        <img id="face" src="/edmund.webp" width="1164" height="1118" alt="Edmund Eric Gah, smiling, in a navy suit" fetchpriority="high">
+        <canvas class="front" aria-hidden="true"></canvas>
+        <p class="tag" id="tag"></p>
+        <p class="go"><a class="btn" href="#work">See the work</a><a class="btn ghost" href="#contact">Get in touch</a></p>
+      </div>
+    </section>
+  </div>
+  <section id="about" class="plain about"></section>
+  <section id="more" class="plain">
+    <div class="top"><h2>Everything else</h2><label>Filter <input id="filter" type="search" autocomplete="off" placeholder="compiler, webcam, physics"></label></div>
+    <ul id="list"></ul><p id="none" hidden>Nothing matches that. Try a shorter word.</p>
   </section>
-  <section id="index-research"><h3>Research</h3><ul id="research-list" class="table two"></ul></section>
-  <section id="index-awards"><h3>Awards</h3><ul id="award-list" class="table two"></ul>
-    <p><a href="https://eddiegah.github.io/credentials/" target="_blank" rel="noopener">See every certificate and paper on my credentials page</a></p></section>
-</dialog>
-
-<noscript><p style="padding:30vh 2rem 2rem">This site needs JavaScript to draw. My work is also at <a href="https://github.com/Eddiegah">github.com/Eddiegah</a>.</p></noscript>
+  <section id="research" class="plain two"><div><h2>Research</h2><ul id="papers"></ul></div><div><h2>Awards</h2><ul id="awards"></ul><p><a href="https://eddiegah.github.io/credentials/" target="_blank" rel="noopener">All certificates and papers</a></p></div></section>
+  <section id="contact" class="contact"><h2>Let’s build something.</h2><p id="ways"></p></section>
+</main>
+<noscript><p style="padding:2rem">This site needs JavaScript. My work is also at <a href="https://github.com/Eddiegah">github.com/Eddiegah</a>.</p></noscript>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

@@ -1,9 +1,9 @@
 {
-  "name": "orders-of-magnitude",
+  "name": "edmund-eric-gah",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "The portfolio of Edmund Eric Gah: one zoom from an atom to a galaxy.",
+  "description": "The portfolio of Edmund Eric Gah.",
   "scripts": {
     "dev": "vite --port 3400 --strictPort",
     "build": "tsc --noEmit && vite build",
@@ -11,8 +11,8 @@
     "test": "node --test scripts/check.test.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/anybody": "^5.3.1",
-    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource-variable/funnel-display": "^5.3.1",
+    "@fontsource-variable/funnel-sans": "^5.3.1",
     "three": "^0.188.0"
   },
   "devDependencies": {

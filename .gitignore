@@ -6,3 +6,6 @@ scripts/portrait-source.jpg
 
 .vercel
 .env*
+
+scripts/_*.jpg
+scripts/cut-preview.jpg

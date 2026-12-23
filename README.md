@@ -1,32 +1,30 @@
-# Orders of magnitude
+# Edmund Eric Gah
 
-**Live: https://orders-of-magnitude.vercel.app**
+My portfolio. A portrait, eight flagship projects with a solid 3D object each, then everything else I have built, my research, awards and contact details.
 
-The portfolio of Edmund Eric Gah: one continuous zoom from an atom (10⁻¹⁰ m) to the Milky Way (10²¹ m), with a real project at every stop, shown at its true size.
+![The first page](public/og.jpg)
 
 ## What is real in it
 
-| Stop | Drawn from |
+| Object | Drawn from |
 |---|---|
-| Atom | Points sampled from hydrogen's wave functions. Tapping it samples one position by the same odds. |
 | Protein | Measured coordinates of KRAS G12D, Protein Data Bank entry 4DSN |
 | Laptop | The screen shows this site's own source code |
+| Robot arm | Two-link inverse kinematics, solved live to follow your pointer |
 | Pitch | Player tracks from Touchline, on its simulated match |
-| Akwatia | Ground elevation from the Open-Meteo elevation API |
-| Ghana, Earth | Natural Earth coastlines and borders. Earthquakes are live from the USGS |
-| Solar system | Planet positions for today, from JPL orbital elements |
+| Ghana, Earth | Natural Earth borders and coastlines. Earthquakes are live from the USGS |
 
-The transistor, processor, retina, heart, robot arm and galaxy are illustrations.
+The processor, heart and football are illustrations.
 
 ## Run it
 
     npm install
     npm run dev          # http://localhost:3400
-    npm test             # content rules: order, contrast, counts
+    npm test             # content rules: links, contrast, missing files
     LINKS=1 npm test     # also requests every link on the site
     npm run build        # static files in dist/
 
 ## Change it
 
-All words, links, sizes and colours are in `src/content.ts`. Each scene is one function in `src/scenes.ts`.
-`scripts/bake.py` and `scripts/bake-geo.mjs` rebuild the data in `public/data`. The portrait step needs your own photo at `scripts/portrait-source.jpg`, which is not in the repository.
+All words, links and colours are in `src/content.ts`. Each 3D object is one function in `src/models.ts`, and `src/stage.ts` lights and places them.
+`scripts/bake-geo.mjs` rebuilds the coastlines. `scripts/cutout.py` cuts out the portrait and needs your own photo at `scripts/portrait-source.jpg`, which is not in the repository.
