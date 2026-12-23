@@ -3,3 +3,6 @@ dist
 .vercel
 *.log
 scripts/portrait-source.jpg
+
+.vercel
+.env*
