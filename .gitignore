@@ -1,0 +1,5 @@
+node_modules
+dist
+.vercel
+*.log
+scripts/portrait-source.jpg
