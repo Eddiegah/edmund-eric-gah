@@ -4,6 +4,12 @@ My portfolio. A portrait, eight flagship projects with a solid 3D object each, t
 
 ![The first page](public/og.jpg)
 
+## Things to try
+
+- Click any object around the portrait to open its project.
+- Drag an object to spin it. Tap the heart to hear it beat.
+- Scroll to the end, then pick something up and throw it.
+
 ## What is real in it
 
 | Object | Drawn from |
@@ -14,7 +20,7 @@ My portfolio. A portrait, eight flagship projects with a solid 3D object each, t
 | Pitch | Player tracks from Touchline, on its simulated match |
 | Ghana, Earth | Natural Earth borders and coastlines. Earthquakes are live from the USGS |
 
-The processor, heart and football are illustrations.
+The processor, heart and football are illustrations. The heartbeat is a synthesised sound, not a recording.
 
 ## Run it
 

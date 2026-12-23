@@ -13,6 +13,8 @@ export interface Tick {
 export interface Model {
   object: THREE.Group;
   update?(k: Tick): void;
+  /** someone tapped it */
+  poke?(): void;
 }
 export interface Data {
   kras: { ca: [number, number, number][]; mut: number };
@@ -83,7 +85,20 @@ export function chip(): Model {
   };
 }
 
-/* A heart, beating lub-dub at 66 a minute. */
+/** Four beats of a heart, made from two falling tones and timed to the model's own pulse. */
+let audio: AudioContext | undefined;
+function lubDub() {
+  audio ??= new AudioContext(); void audio.resume();
+  const thump = (at: number, hz: number, loud: number) => {
+    const o = audio!.createOscillator(), g = audio!.createGain(); o.type = "triangle";
+    o.frequency.setValueAtTime(hz, at); o.frequency.exponentialRampToValueAtTime(hz * 0.45, at + 0.13);
+    g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(loud, at + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.2);
+    o.connect(g).connect(audio!.destination); o.start(at); o.stop(at + 0.22);
+  };
+  for (let n = 0; n < 4; n++) { thump(audio.currentTime + (n + 0.27) / 1.1, 120, 0.75); thump(audio.currentTime + (n + 0.52) / 1.1, 155, 0.5); }
+}
+
+/* A heart, beating lub-dub at 66 a minute. Tap it to hear it. */
 export function heart(fine = true): Model {
   let g: THREE.BufferGeometry = new THREE.IcosahedronGeometry(1, fine ? 40 : 20); g.deleteAttribute("uv"); g.deleteAttribute("normal"); g = mergeVertices(g, 1e-5);
   const p = g.attributes.position, v = new THREE.Vector3(), f = (x: number, y: number, z: number) => (x * x + 2.25 * y * y + z * z - 1) ** 3 - x * x * z ** 3 - 0.1125 * y * y * z ** 3;
@@ -94,10 +109,13 @@ export function heart(fine = true): Model {
   }
   g.computeVertexNormals();
   const body = mesh(g, clay("#d3122a", { roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.12 })), o = group(body);
+  let zero = 0, now = 0, loud = 0;
   return {
     object: o,
-    update({ t }) {
-      const q = (t * 1.1) % 1, k = 1 + 0.075 * Math.exp(-(((q - 0.3) / 0.05) ** 2)) + 0.045 * Math.exp(-(((q - 0.55) / 0.055) ** 2));
+    poke() { zero = now; loud = 1; lubDub(); },
+    update({ t, dt }) {
+      now = t; loud = Math.max(0, loud - dt / 4);
+      const q = (((t - zero) * 1.1) % 1 + 1) % 1, k = 1 + (0.075 + loud * 0.07) * Math.exp(-(((q - 0.3) / 0.05) ** 2)) + 0.045 * Math.exp(-(((q - 0.55) / 0.055) ** 2));
       body.scale.setScalar(k); o.rotation.y = Math.sin(t * 0.5) * 0.4;
     },
   };
@@ -203,7 +221,7 @@ export function ghana(d: Data): Model {
     return out;
   };
   const ring = d.geo.ghana.slice(0, -1) as number[][], lo = 6.95, hi = 8.82;
-  const slab = (pts: number[][], color: string) => { const s = new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(X(x), Y(y)))); return mesh(new THREE.ExtrudeGeometry(s, { depth: 0.42, bevelEnabled: true, bevelSize: 0.022, bevelThickness: 0.03, bevelSegments: 3, bevelOffset: -0.022 }), clay(color, { roughness: 0.3, clearcoat: 0.8 })); };
+  const slab = (pts: number[][], color: string) => { const s = new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(X(x), Y(y)))); return mesh(new THREE.ExtrudeGeometry(s, { depth: 0.42, bevelEnabled: true, bevelSize: 0.022, bevelThickness: 0.03, bevelSegments: 3, bevelOffset: -0.022 }), clay(color, { roughness: 0.5, clearcoat: 0.25 })); };
   const star = new THREE.Shape(Array.from({ length: 10 }, (_, i) => { const a = Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 0.17 : 0.43; return new THREE.Vector2(r * Math.cos(a), r * Math.sin(a)); }));
   const st = mesh(new THREE.ExtrudeGeometry(star, { depth: 0.1, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.015, bevelSegments: 2 }), clay("#141414"), X(-1.25), Y(7.86), 0.45);
   const pin = group(mesh(new THREE.SphereGeometry(0.13, 32, 24), clay("#ffffff", { roughness: 0.15, clearcoat: 1 }), 0, 0, 0.42), (() => { const c = mesh(new THREE.ConeGeometry(0.075, 0.36, 24), clay("#ffffff"), 0, 0, 0.17); c.rotation.x = -Math.PI / 2; return c; })());

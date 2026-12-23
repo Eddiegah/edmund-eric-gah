@@ -21,7 +21,7 @@ $("#stack").insertAdjacentHTML("beforeend", FEATURES.map((f, i) => `
       <h2>${esc(f.name)}</h2>
       <p class="line">${esc(f.line)}</p>
       <p class="body">${esc(f.body)}</p>
-      ${f.hint ? `<p class="hint">${esc(f.hint)}</p>` : ""}
+      ${f.hint ? `<p class="hint${f.model === "robot" ? " mouse" : ""}">${esc(f.hint)}</p>` : ""}
       <p class="acts">${f.live ? out(f.live, `Open ${esc(f.name)}`, "btn") + out(f.repo!, "Code", "btn ghost") : out(f.repo!, "See the code", "btn")}</p>
       ${f.also.length ? `<p class="also">Also: ${f.also.map(find).map((p) => out(p.live ?? p.repo!, esc(p.name))).join(", ")}</p>` : ""}
     </div>
@@ -44,12 +44,25 @@ document.addEventListener("quakes", (e) => {
   $("#pulseglobe .body").textContent = `The red rings are the last 24 hours of earthquakes above magnitude 2.5, live from the US Geological Survey: ${d.n} of them, the strongest a ${d.max.toFixed(1)}.`;
 });
 
+/* ---------------------------------------------------------------- titles rise letter by letter; screen readers get the plain words */
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+if (!calm.matches) {
+  const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.classList.add("in"); else if (e.boundingClientRect.top > 0) e.target.classList.remove("in"); }), { threshold: 0.25 });
+  document.querySelectorAll<HTMLElement>("h1, h2").forEach((h) => {
+    const words = h.textContent!.trim(), hero = h.tagName === "H1"; let i = 0;
+    const cut = (w: string) => `<span class="word">${[...w].map((c) => `<i style="--i:${i++}">${esc(c)}</i>`).join("")}</span>`;
+    const rows = hero ? ["Edmund", "Eric Gah"] : [words];
+    h.innerHTML = `<span class="sr">${esc(words)}</span>` + rows.map((r) => `<span class="row" aria-hidden="true">${r.split(" ").map(cut).join(" ")}</span>`).join(" ");
+    h.classList.add("rise"); seen.observe(h.closest<HTMLElement>(".copy") ?? h); if (h.closest(".copy")) h.closest(".copy")!.classList.add("rise-all");
+  });
+}
+
 /* ---------------------------------------------------------------- scrolling: each page slides over the last */
 const panels = [...document.querySelectorAll<HTMLElement>(".panel")], inners = panels.map((p) => $(".inner", p)), stack = $("#stack"), header = $("#top"), contact = $("#contact");
-const calm = matchMedia("(prefers-reduced-motion: reduce)");
 let H = panels[0].offsetHeight, W = document.documentElement.clientWidth;
 /** -1 fully below the screen, 0 filling it, 1 fully covered by the next page */
-const where = panels.map(() => 1);
+const where = [...panels.map(() => 1), -1];
+const theme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!;
 const jump = (id: string, smooth = true) => {
   const i = id === "work" ? 1 : panels.findIndex((p) => p.id === id), el = document.getElementById(id);
   if (!el) return false;
@@ -67,10 +80,13 @@ function layout() {
   panels.forEach((p, i) => {
     const s = Math.max(-1, Math.min(1, (y - i * H) / H)); where[i] = s;
     const c = Math.max(0, s); inners[i].style.transform = c > 0 && c < 1 && !calm.matches ? `scale(${1 - c * 0.07})` : ""; p.style.setProperty("--dim", String(c * 0.55));
+    const edge = s < 0 && !calm.matches ? Math.min(1, -s * 2.5) * 3 : 0; p.style.borderRadius = edge ? `${edge.toFixed(2)}rem ${edge.toFixed(2)}rem 0 0` : ""; // arrives as a rounded card
     p.style.visibility = s >= 1 && i < panels.length - 1 ? "hidden" : ""; // nothing hidden behind can take focus
   });
+  where[panels.length] = Math.max(-1, Math.min(0, -contact.getBoundingClientRect().top / H));
   const at = y + 40, i = Math.floor(at / H);
   header.style.color = at < panels.length * H ? getComputedStyle(panels[Math.min(panels.length - 1, Math.max(0, i))]).getPropertyValue("--ink") : "";
+  theme.content = at < panels.length * H ? getComputedStyle(panels[Math.min(panels.length - 1, Math.max(0, i))]).backgroundColor : "#fffdf8";
   header.classList.toggle("first", at < H * 0.6); header.classList.toggle("solid", at >= panels.length * H); header.classList.toggle("gold", contact.getBoundingClientRect().top < 40);
 }
 addEventListener("scroll", layout, { passive: true });
@@ -81,20 +97,41 @@ addEventListener("pointermove", (e) => { pointer.x = (e.clientX / innerWidth) * 
 document.documentElement.addEventListener("pointerleave", () => { pointer.on = false; });
 addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") pointer.on = false; });
 
+/** which page is under the pointer, and where on it */
+const surfaces = [...panels, contact];
+let views: (View | null)[] = [], held: { v: View; c: HTMLElement; x: number; y: number; far: boolean } | null = null;
+const tip = $("#tip");
+const spot = (e: { target: EventTarget | null; clientX: number; clientY: number }) => {
+  const el = (e.target as HTMLElement).closest?.<HTMLElement>(".panel, .contact"), v = el && views[surfaces.indexOf(el)];
+  if (!el || !v || (e.target as HTMLElement).closest("a, button, input")) return null;
+  const c = $("canvas", el), r = c.getBoundingClientRect(); return { v, c, x: e.clientX - r.left, y: e.clientY - r.top };
+};
+addEventListener("pointermove", (e) => {
+  if (held) { const r = held.c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (Math.hypot(x - held.x, y - held.y) > 6) held.far = true; held.v.drag(x, y); return; }
+  if (e.pointerType !== "mouse") return;
+  const s = spot(e), what = s ? s.v.over(s.x, s.y) : null; document.documentElement.style.cursor = what === null ? "" : what ? "pointer" : "grab";
+  tip.textContent = what || tip.textContent; tip.classList.toggle("on", !!what); tip.style.translate = `${e.clientX}px ${e.clientY}px`;
+}, { passive: true });
+addEventListener("pointerdown", (e) => { if (e.button) return; const s = spot(e); if (s?.v.down(s.x, s.y)) { held = { ...s, far: false }; document.documentElement.classList.add("holding"); } });
+const drop = (tap: boolean) => { if (!held) return; const id = held.v.up(tap && !held.far); held = null; document.documentElement.classList.remove("holding"); if (id) { jump(id); history.replaceState(null, "", `#${id}`); tip.classList.remove("on"); } };
+addEventListener("pointerup", () => drop(true)); addEventListener("pointercancel", () => drop(false));
+// on phones, a finger on a fallen object throws it; anywhere else it scrolls as usual
+contact.addEventListener("touchstart", (e) => { const t = e.touches[0], s = spot({ target: e.target, clientX: t.clientX, clientY: t.clientY }); if (s && s.v.over(s.x, s.y) !== null) e.preventDefault(); }, { passive: false });
+
 async function start() {
   layout();
   if (location.hash) requestAnimationFrame(() => jump(location.hash.slice(1), false));
   const json = async (f: string) => (await fetch(`/data/${f}.json`)).json();
-  let stage: Stage, views: (View | null)[] = [];
+  let stage: Stage;
   try {
     const [m, kras, geo, pitch] = await Promise.all([import("./stage"), json("kras"), json("geo"), json("pitch")]);
     const data: Data = { kras, geo, pitch };
     stage = new m.Stage();
     const size = () => { H = panels[0].offsetHeight; W = document.documentElement.clientWidth; stage.resize(W, H); views.forEach((v) => v?.resize(W, H)); layout(); };
     stage.resize(W, H);
-    const canvases = panels.map((p) => [...p.querySelectorAll("canvas")]);
-    views = panels.map(() => null);
-    const make = (i: number) => { views[i] ??= i ? stage.feature(canvases[i][0], FEATURES[i - 1].model, data, i % 2 === 0) : stage.hero(canvases[0][0], canvases[0][1], $<HTMLImageElement>("#face"), data); views[i]!.resize(W, H); };
+    const canvases = surfaces.map((p) => [...p.querySelectorAll("canvas")]);
+    views = surfaces.map(() => null);
+    const make = (i: number) => { views[i] ??= i === panels.length ? stage.pile(canvases[i][0], data) : i ? stage.feature(canvases[i][0], FEATURES[i - 1].model, data, i % 2 === 0) : stage.hero(canvases[0][0], canvases[0][1], $<HTMLImageElement>("#face"), data); views[i]!.resize(W, H); };
     addEventListener("resize", () => { if (panels[0].offsetHeight !== H || document.documentElement.clientWidth !== W) size(); });
     let last = performance.now(), slow = 0;
     const tick = (now: number) => {
@@ -109,7 +146,7 @@ async function start() {
     requestAnimationFrame(tick);
     // build the other pages while the visitor reads, one at a time
     const rest = (ms: number) => new Promise((r) => setTimeout(r, ms));
-    for (let i = 1; i < panels.length; i++) {
+    for (let i = 1; i < surfaces.length; i++) {
       await rest(60); make(i); await views[i]!.warm(); await rest(30);
       if (where[i] <= -1) views[i]!.draw({ t: 0, dt: 0, enter: -1, pointer }); // first draw uploads shapes and pictures
     }

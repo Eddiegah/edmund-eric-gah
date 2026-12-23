@@ -42,6 +42,7 @@ export const FEATURES: Feature[] = [
     id: "proteinlens", model: "protein", name: "ProteinLens", size: "A cancer protein, 5.9 nanometres",
     line: "Explore cancer proteins and score mutations with a protein language model.",
     body: "This is KRAS, drawn from its measured coordinates. The orange bead is the one changed amino acid, out of 180, behind many cancers. ProteinLens scores mutations like it.",
+    hint: "Drag it to spin it.",
     repo: gh("ProteinLens"), also: ["FusionDX", "Qloom"], bg: "#1a3fe0", ink: "#ffffff",
   },
   {
@@ -54,6 +55,7 @@ export const FEATURES: Feature[] = [
     id: "murmur", model: "heart", name: "Murmur", size: "A human heart, 12 centimetres",
     line: "Listens to a heartbeat and flags an abnormal one.",
     body: "It learned from 3,240 real recordings and catches 85.5% of the abnormal hearts it had never heard before. Everything runs in your browser.",
+    hint: "Tap the heart to hear it.",
     repo: gh("Murmur"), live: "https://murmur-three-liart.vercel.app", also: ["Systole", "Harbinger", "Fundus"], bg: "#ff8f7d", ink: "#2c0508",
   },
   {
