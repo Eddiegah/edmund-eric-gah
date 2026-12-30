@@ -49,7 +49,7 @@ export const FEATURES: Feature[] = [
     id: "hart", model: "chip", name: "Hart", size: "A processor, 1 centimetre",
     line: "A RISC-V processor core in Verilog.",
     body: "I built a processor that runs real machine code. It passes all 42 of the official RISC-V test programs I ran it against.",
-    repo: gh("Hart"), live: "https://hart-drab.vercel.app", also: ["NexaCPU", "NexaOS", "DiscreteALU"], bg: "#052e22", ink: "#eafff4",
+    repo: gh("Hart"), live: "https://hart-drab.vercel.app", also: ["Computer in a Tab", "See Inside a GPU", "NexaCPU", "NexaOS"], bg: "#052e22", ink: "#eafff4",
   },
   {
     id: "murmur", model: "heart", name: "Murmur", size: "A human heart, 12 centimetres",
@@ -81,7 +81,7 @@ export const FEATURES: Feature[] = [
     id: "galamseysentinel", model: "ghana", name: "Galamsey Sentinel", size: "Ghana, about 670 kilometres long",
     line: "Finds likely illegal gold mining in free satellite images.",
     body: "Illegal mining is poisoning Ghana's rivers. This looks for it from space and ranks the sites that need attention first. The white pin is Akwatia, the mining town where I grew up.",
-    repo: gh("GalamseySentinel"), also: ["Nexora Sentinel", "ClinicalRAG", "Firebrand"], bg: "#15110d", ink: "#fff4de",
+    repo: gh("GalamseySentinel"), also: ["Kwan", "Nexora Sentinel", "ClinicalRAG", "Firebrand"], bg: "#15110d", ink: "#fff4de",
   },
   {
     id: "pulseglobe", model: "earth", name: "PulseGlobe", size: "Earth, 12,742 kilometres",
@@ -93,6 +93,12 @@ export const FEATURES: Feature[] = [
 
 /** The rest of the work. */
 export const MORE: Project[] = [
+  { name: "Computer in a Tab", line: "A RISC-V computer from scratch in C++. It boots Linux and plays Doom in your browser.", repo: gh("computer-in-a-tab"), live: "https://computer-in-a-tab.vercel.app" },
+  { name: "See Inside a GPU", line: "Write real CUDA and watch 2,048 threads run, wait and split apart. A GPU simulator in C++20.", repo: gh("see-inside-a-gpu"), live: "https://see-inside-a-gpu.vercel.app" },
+  { name: "Kwan", line: "A 3D map of all Ghana from scratch, with its own search and any route in about a millisecond.", repo: gh("kwan"), live: "https://kwan-ghana.vercel.app" },
+  { name: "Nsoromma", line: "A GPS receiver from scratch: raw radio static in, the right roof in Spain out.", repo: gh("nsoromma"), live: "https://nsoromma-gps.vercel.app" },
+  { name: "Nanosecond", line: "A real stock market day, 268 million messages, rebuilt in C++. The live site plays an invented market.", repo: gh("nanosecond"), live: "https://nanosecond-market.vercel.app" },
+  { name: "Kwae", line: "Gradient boosting from the XGBoost paper in C++20, as accurate as XGBoost and LightGBM.", repo: gh("kwae") },
   { name: "Qloom", line: "A quantum circuit simulator with real state vectors, in the browser.", repo: gh("Qloom"), live: "https://qloom.vercel.app" },
   { name: "FusionDX", line: "Cancer AI that reads tissue images and clinical data together.", repo: gh("FusionDX") },
   { name: "DiscreteALU", line: "An 8-bit ALU from the transistor up, shown in 3D.", repo: gh("DiscreteALU"), live: "https://visualizer-plum.vercel.app" },
@@ -132,6 +138,8 @@ export const MORE: Project[] = [
 ];
 
 export const RESEARCH: { title: string; where: string; url?: string }[] = [
+  { title: "Selective Negative Subsampling and Inverse Probability Weighting for Resource-Aware Health Risk Prediction", where: "Sole author. Accepted, IEEE-EMBS BHI 2026" },
+  { title: "Economic Complexity of Ghana's Exports", where: "Independent research using the Harvard Growth Lab research framework, 2026" },
   { title: "CausalInvariantFlow: Calibrated Physics-constrained Flow Matching for Rare-event Forecasting in Chaotic Dynamical Systems", where: "Preprint, SSRN, October 2026", url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7575559" },
   { title: "A Reproducible In-Silico Sensitivity Analysis of Glucose-Insulin Dynamics Using the Bergman Minimal Model", where: "Preprint, SSRN, October 2026", url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7567002" },
   { title: "SymFM: Physics-Informed, Dimensionality-Aware Symbolic Regression for Governing Equation Discovery", where: "Preprint, SSRN, August 2026", url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7345982" },
